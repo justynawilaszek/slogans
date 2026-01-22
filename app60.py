@@ -630,13 +630,23 @@ with tab3:
                         # ---------------------------
                         # OpenAI prompt
                         # ---------------------------
+                        # We extract the base colors to show the AI (taking the masculine form for simplicity)
+                        allowed_list = [
+                            "szary", "bordowy", "turkusowy", "biały", "grafitowy", "srebrny", "różowy", 
+                            "fioletowy", "oliwkowy", "złoty", "czarny", "zielony", "brzoskwiniowy", 
+                            "czerwony", "cyjanowy", "brązowy", "beżowy", "pomarańczowy", "granatowy", 
+                            "fuksja", "niebieski", "błękitny", "lawendowy", "kremowy", "ecru", 
+                            "khaki", "karmelowy", "burgundowy", "miętowy", "dżinsowy", "wielokolorowy", "żółty"
+                        ]
+                        allowed_colors_str = ", ".join(allowed_list)
                         prompt_text = f"""
         Stwórz dokładny i atrakcyjny opis przesłanego zdjęcia. Bardzo ważne:
         1️⃣ Pierwsze zdanie musi zaczynać się od: "Na zdjęciu widoczna jest ..." lub "Na zdjęciu widoczny jest..." i naturalnie opisz produkt: materiał, krój, styl. 1-2 zdania.
         2️⃣ Drugie zdanie: Wyraźnie podaj główny kolor produktu w formacie:
-        "Głównym kolorem (NAZWA PRODUKTU) jest (NAZWA KOLORU Z DICTIONARY)"
-        Produkt musi być w poprawnej formie gramatycznej (singular).
-        3️⃣ Kolor musi być jednym z dozwolonych kolorów.
+        "Głównym kolorem (NAZWA PRODUKTU) jest (NAZWA KOLORU)"
+        3️⃣ BARDZO WAŻNE: Kolor MUSI być wybrany wyłącznie z tej listy: [{allowed_colors_str}].
+        Jeśli kolor produktu jest niestandardowy (np. koralowy, łososiowy), wybierz najbardziej zbliżony kolor z podanej wyżej listy (np. czerwony lub pomarańczowy). 
+        Kategorycznie zabrania się używania kolorów spoza listy.
         4️⃣ Zachowaj atrakcyjny, naturalny i marketingowy ton opisu.
         """
 
